@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack - Admin Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-dark: #0a2e1f;
+      --primary: #1a6b47;
+      --primary-light: #2a9d6e;
+      --primary-soft: #e6f4ef;
+      --accent: #f5a623;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6b7280;
+      --gray-300: #d1d5db;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --gray-50: #f9fafb;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+    }
+
+    /* Layout */
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+      overflow-y: auto;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 28px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .sidebar-logo span:first-child {
+      font-size: 28px;
+    }
+
+    .sidebar-logo span:last-child {
+      background: linear-gradient(135deg, #fff, var(--primary-light));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .sidebar-nav {
+      padding: 0 16px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border-left: 3px solid var(--accent);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 20px;
+    }
+
+    .nav-item .nav-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      min-height: 100vh;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--white);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+    }
+
+    .user-details {
+      text-align: right;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    .logout {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-300);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .logout:hover {
+      background: var(--red-500);
+      color: white;
+      border-color: var(--red-500);
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 32px;
+    }
+
+    /* 3 Main Boxes */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .dashboard-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid var(--gray-200);
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .card-header {
+      padding: 24px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gray-100);
+    }
+
+    .card-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--white));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+
+    .stat-detail {
+      font-size: 13px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .card-footer {
+      padding: 16px 24px;
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      font-size: 13px;
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .arrow-icon {
+      transition: var(--transition);
+    }
+
+    .dashboard-card:hover .arrow-icon {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
+
+    /* Table Containers */
+    .table-container {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      margin-top: 24px;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .table-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-add:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-edit {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-delete {
+      background: var(--red-500);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-edit:hover, .btn-delete:hover {
+      transform: translateY(-1px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--gray-600);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-active {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Charts */
+    .chart-container {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      margin-top: 24px;
+    }
+
+    .chart-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    canvas {
+      max-height: 300px;
+      width: 100%;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h3 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--gray-500);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-300);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    /* Hide/show tabs */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        padding: 16px;
+      }
+      .content-area {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>🌿</span>
+          <span>EcoTrack Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-tab="users">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">Utilisateurs</span>
+        </div>
+        <div class="nav-item" data-tab="sectors">
+          <span class="nav-icon">🏭</span>
+          <span class="nav-text">Secteurs</span>
+        </div>
+        <div class="nav-item" data-tab="analytics">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Analyses</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="topbar">
+        <h2>🌿 EcoTracker Admin</h2>
+        <div class="user-box">
+          <div class="user-info">
+            <div class="user-details">
+              <div class="user-name">Admin Système</div>
+              <div class="user-role">Administrateur</div>
+            </div>
+            <div class="user-avatar">A</div>
+          </div>
+          <button class="logout" onclick="logout()">Déconnexion</button>
+        </div>
+      </div>
+
+      <div class="content-area" id="contentArea">
+        <!-- 3 Main Boxes (always visible) -->
+        <div class="dashboard-grid">
+          <!-- Box Users -->
+          <div class="dashboard-card" onclick="switchTab('users')">
+            <div class="card-header">
+              <h3>👥 Utilisateurs</h3>
+              <div class="card-icon">👥</div>
+            </div>
+            <div class="card-body">
+              <div class="stat-number" id="totalUsers">0</div>
+              <div class="stat-label">utilisateurs inscrits</div>
+              <div class="stat-detail">
+                📈 <span id="newUsers">0</span> nouveaux ce mois
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>Gérer les utilisateurs →</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+
+          <!-- Box Secteurs -->
+          <div class="dashboard-card" onclick="switchTab('sectors')">
+            <div class="card-header">
+              <h3>🏭 Secteurs</h3>
+              <div class="card-icon">🏭</div>
+            </div>
+            <div class="card-body">
+              <div class="stat-number" id="totalSectors">0</div>
+              <div class="stat-label">secteurs d'activité</div>
+              <div class="stat-detail">
+                ✅ <span id="activeSectors">0</span> actifs
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>Gérer les secteurs →</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+
+          <!-- Box Analyses -->
+          <div class="dashboard-card" onclick="switchTab('analytics')">
+            <div class="card-header">
+              <h3>📊 Analyses</h3>
+              <div class="card-icon">📊</div>
+            </div>
+            <div class="card-body">
+              <div class="stat-number" id="totalCO2">0</div>
+              <div class="stat-label">tonnes CO₂ évitées</div>
+              <div class="stat-detail">
+                🎯 Objectif 2030 : -55%
+              </div>
+            </div>
+            <div class="card-footer">
+              <span>Voir les statistiques →</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Tab Content -->
+        <div id="usersTab" class="tab-content active">
+          <div class="table-container">
+            <div class="table-header">
+              <h3>📋 Liste des utilisateurs</h3>
+              <button class="btn-add" onclick="openUserModal()">➕ Ajouter</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sectors Tab Content -->
+        <div id="sectorsTab" class="tab-content">
+          <div class="table-container">
+            <div class="table-header">
+              <h3>📋 Liste des secteurs</h3>
+              <button class="btn-add" onclick="openSectorModal()">➕ Ajouter</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Nom</th><th>Description</th><th>Facteur CO₂</th><th>Statut</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="sectorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics Tab Content -->
+        <div id="analyticsTab" class="tab-content">
+          <div class="chart-container">
+            <div class="chart-title">📈 Évolution des émissions CO₂</div>
+            <canvas id="emissionsChart"></canvas>
+          </div>
+          <div class="table-container">
+            <div class="table-header">
+              <h3>📊 Rapport mensuel</h3>
+            </div>
+            <table>
+              <thead><tr><th>Mois</th><th>CO₂ (t)</th><th>Utilisateurs</th><th>Variation</th></tr></thead>
+              <tbody id="monthlyReport"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Ajouter un utilisateur</h3>
+        <button class="modal-close" onclick="closeUserModal()">&times;</button>
+      </div>
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="form-group"><label>Nom</label><input type="text" id="userName" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="userEmail" required></div>
+        <div class="form-group">
+          <label>Rôle</label>
+          <select id="userRole"><option value="user">Utilisateur</option><option value="admin">Admin</option></select>
+        </div>
+        <div class="form-group">
+          <label>Statut</label>
+          <select id="userStatus"><option value="active">Actif</option><option value="inactive">Inactif</option></select>
+        </div>
+        <button type="submit" class="btn-submit">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sector Modal -->
+  <div id="sectorModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="sectorModalTitle">Ajouter un secteur</h3>
+        <button class="modal-close" onclick="closeSectorModal()">&times;</button>
+      </div>
+      <form id="sectorForm">
+        <input type="hidden" id="sectorId">
+        <div class="form-group"><label>Nom</label><input type="text" id="sectorName" required></div>
+        <div class="form-group"><label>Description</label><textarea id="sectorDesc" rows="2"></textarea></div>
+        <div class="form-group"><label>Facteur CO₂ (kg/unité)</label><input type="number" id="sectorFactor" step="0.1" required></div>
+        <div class="form-group">
+          <label>Statut</label>
+          <select id="sectorStatus"><option value="active">Actif</option><option value="inactive">Inactif</option></select>
+        </div>
+        <button type="submit" class="btn-submit">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let users = [
+      { id: 1, name: 'Sophie Martin', email: 'sophie@example.com', role: 'user', status: 'active', date: '2024-01-10' },
+      { id: 2, name: 'Jean Dupont', email: 'jean@example.com', role: 'user', status: 'active', date: '2024-01-08' },
+      { id: 3, name: 'Marie Curie', email: 'marie@example.com', role: 'admin', status: 'active', date: '2024-01-05' }
+    ];
+
+    let sectors = [
+      { id: 1, name: 'Transport', description: 'Déplacements', factor: 2.5, status: 'active' },
+      { id: 2, name: 'Alimentation', description: 'Consommation', factor: 1.8, status: 'active' },
+      { id: 3, name: 'Logement', description: 'Habitat', factor: 3.2, status: 'active' }
+    ];
+
+    let nextUserId = 4;
+    let nextSectorId = 4;
+    let emissionsChart;
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+      document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      document.getElementById(`${tab}Tab`).classList.add('active');
+      
+      if (tab === 'users') renderUsers();
+      if (tab === 'sectors') renderSectors();
+      if (tab === 'analytics') updateAnalytics();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => switchTab(item.dataset.tab));
+    });
+
+    // Render Users
+    function renderUsers() {
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = users.map(user => `
+        <tr>
+          <td>${user.id}</td><td>${user.name}</td><td>${user.email}</td>
+          <td>${user.role === 'admin' ? '👑 Admin' : '👤 User'}</td>
+          <td><span class="status-badge ${user.status === 'active' ? 'status-active' : 'status-inactive'}">${user.status === 'active' ? 'Actif' : 'Inactif'}</span></td>
+          <td><button class="btn-edit" onclick="editUser(${user.id})">✏️</button><button class="btn-delete" onclick="deleteUser(${user.id})">🗑️</button></td>
+        </tr>
+      `).join('');
+      document.getElementById('totalUsers').innerText = users.length;
+      document.getElementById('newUsers').innerText = users.filter(u => u.date >= '2024-01-01').length;
+    }
+
+    // Render Sectors
+    function renderSectors() {
+      const tbody = document.getElementById('sectorsTableBody');
+      tbody.innerHTML = sectors.map(sector => `
+        <tr>
+          <td>${sector.id}</td><td><strong>${sector.name}</strong></td><td>${sector.description}</td>
+          <td>${sector.factor} kg</td>
+          <td><span class="status-badge ${sector.status === 'active' ? 'status-active' : 'status-inactive'}">${sector.status === 'active' ? 'Actif' : 'Inactif'}</span></td>
+          <td><button class="btn-edit" onclick="editSector(${sector.id})">✏️</button><button class="btn-delete" onclick="deleteSector(${sector.id})">🗑️</button></td>
+        </tr>
+      `).join('');
+      document.getElementById('totalSectors').innerText = sectors.length;
+      document.getElementById('activeSectors').innerText = sectors.filter(s => s.status === 'active').length;
+    }
+
+    // User CRUD
+    function openUserModal() { document.getElementById('userModal').classList.add('active'); }
+    function closeUserModal() { document.getElementById('userModal').classList.remove('active'); }
+    
+    function editUser(id) {
+      const user = users.find(u => u.id === id);
+      if (user) {
+        document.getElementById('userId').value = user.id;
+        document.getElementById('userName').value = user.name;
+        document.getElementById('userEmail').value = user.email;
+        document.getElementById('userRole').value = user.role;
+        document.getElementById('userStatus').value = user.status;
+        openUserModal();
+      }
+    }
+
+    function deleteUser(id) {
+      if (confirm('Supprimer cet utilisateur ?')) {
+        users = users.filter(u => u.id !== id);
+        renderUsers();
+      }
+    }
+
+    document.getElementById('userForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('userId').value;
+      const userData = {
+        name: document.getElementById('userName').value,
+        email: document.getElementById('userEmail').value,
+        role: document.getElementById('userRole').value,
+        status: document.getElementById('userStatus').value,
+        date: new Date().toISOString().split('T')[0]
+      };
+      if (id) {
+        const index = users.findIndex(u => u.id === parseInt(id));
+        if (index !== -1) users[index] = { ...users[index], ...userData, id: parseInt(id) };
+      } else {
+        users.push({ id: nextUserId++, ...userData });
+      }
+      renderUsers();
+      closeUserModal();
+    });
+
+    // Sector CRUD
+    function openSectorModal() { document.getElementById('sectorModal').classList.add('active'); }
+    function closeSectorModal() { document.getElementById('sectorModal').classList.remove('active'); }
+    
+    function editSector(id) {
+      const sector = sectors.find(s => s.id === id);
+      if (sector) {
+        document.getElementById('sectorId').value = sector.id;
+        document.getElementById('sectorName').value = sector.name;
+        document.getElementById('sectorDesc').value = sector.description;
+        document.getElementById('sectorFactor').value = sector.factor;
+        document.getElementById('sectorStatus').value = sector.status;
+        openSectorModal();
+      }
+    }
+
+    function deleteSector(id) {
+      if (confirm('Supprimer ce secteur ?')) {
+        sectors = sectors.filter(s => s.id !== id);
+        renderSectors();
+      }
+    }
+
+    document.getElementById('sectorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('sectorId').value;
+      const sectorData = {
+        name: document.getElementById('sectorName').value,
+        description: document.getElementById('sectorDesc').value,
+        factor: parseFloat(document.getElementById('sectorFactor').value),
+        status: document.getElementById('sectorStatus').value
+      };
+      if (id) {
+        const index = sectors.findIndex(s => s.id === parseInt(id));
+        if (index !== -1) sectors[index] = { ...sectors[index], ...sectorData, id: parseInt(id) };
+      } else {
+        sectors.push({ id: nextSectorId++, ...sectorData });
+      }
+      renderSectors();
+      closeSectorModal();
+    });
+
+    // Analytics
+    function updateAnalytics() {
+      const totalCO2 = sectors.reduce((sum, s) => sum + (s.status === 'active' ? s.factor * 100 : 0), 0);
+      document.getElementById('totalCO2').innerText = (totalCO2 / 1000).toFixed(1) + ' kt';
+      
+      const monthlyData = [
+        { month: 'Octobre', co2: 486, users: 82 },
+        { month: 'Novembre', co2: 476, users: 76 },
+        { month: 'Décembre', co2: 452, users: 89 }
+      ];
+      
+      document.getElementById('monthlyReport').innerHTML = monthlyData.map(m => `
+        <tr><td>${m.month}</td><td>${m.co2} t</td><td>${m.users}</td>
+        <td class="stat-detail">📉 -${Math.round((1 - m.co2/486)*100)}%</td></tr>
+      `).join('');
+      
+      if (emissionsChart) emissionsChart.destroy();
+      const ctx = document.getElementById('emissionsChart').getContext('2d');
+      emissionsChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels: ['Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'], 
+                datasets: [{ label: 'Émissions CO₂ (t)', data: [520, 498, 486, 476, 452, 430], 
+                           borderColor: '#1a6b47', backgroundColor: 'rgba(26,107,71,0.1)', tension: 0.4, fill: true }] }
+      });
+    }
+
+    function logout() { if(confirm('Déconnexion ?')) window.location.href = '/login'; }
+
+    // Initial render
+    renderUsers();
+    renderSectors();
+    updateAnalytics();
+
+    // Close modals on outside click
+    window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.classList.remove('active'); };
+  </script>
+</body>
+</html>

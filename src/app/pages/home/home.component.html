@@ -1,0 +1,454 @@
+<!-- Hero Section avec animation d'entrée -->
+<section class="hero">
+  <div class="hero-gradient"></div>
+  <div class="hero-particles" id="particles"></div>
+  
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-up">
+      <span class="badge-dot"></span>
+      Plateforme certifiée GHG Protocol & ISO 14064
+    </div>
+    
+    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+      Mesurez, analysez et
+      <span class="title-highlight">
+        réduisez votre CO₂
+        <svg class="highlight-underline" viewBox="0 0 300 12">
+          <path d="M0 8 Q75 2 150 8 Q225 14 300 8" stroke="currentColor" fill="none" stroke-width="2"/>
+        </svg>
+      </span>
+    </h1>
+    
+    <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
+      EcoPulse est la plateforme de référence pour le bilan carbone des entreprises françaises.
+      Scopes 1, 2 et 3 couverts, rapports certifiés, recommandations IA incluses.
+    </p>
+    
+    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+      <button class="btn-primary btn-large" (click)="goToRegister()">
+        Commencer gratuitement
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <button class="btn-secondary btn-large" (click)="scrollToSection('features')">
+        Découvrir la plateforme
+      </button>
+    </div>
+    
+    <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+      <div class="hero-stat">
+        <div class="stat-number">1 240+</div>
+        <div class="stat-label">Entreprises inscrites</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-number">8 500+</div>
+        <div class="stat-label">Bilans calculés</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Satisfaction client</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+    <div class="carbon-card carbon-card-1">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <span>Empreinte carbone</span>
+      </div>
+      <div class="card-value">245.8 <span>tCO₂e</span></div>
+      <div class="card-trend trend-down">-12% vs mois dernier</div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 68%"></div>
+      </div>
+    </div>
+    
+    <div class="carbon-card carbon-card-2">
+      <div class="card-header">
+        <span class="card-icon">🎯</span>
+        <span>Objectif 2030</span>
+      </div>
+      <div class="card-value">-42%</div>
+      <div class="card-trend">Objectif atteint</div>
+    </div>
+    
+    <div class="carbon-card carbon-card-3">
+      <div class="card-header">
+        <span class="card-icon">🌿</span>
+        <span>Réduction CO₂</span>
+      </div>
+      <div class="card-value">28%</div>
+      <div class="card-trend trend-up">↑ +5% ce trimestre</div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Pourquoi EcoPulse ?</div>
+      <h2 class="section-title">Une solution complète pour<br>votre transition écologique</h2>
+      <p class="section-description">Découvrez les fonctionnalités qui font d'EcoPulse la référence du bilan carbone en France</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features; let i = index" data-aos="fade-up" [attr.data-aos-delay]="i * 100">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+        <div class="feature-link">En savoir plus →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Real-time Dashboard Preview -->
+<section class="dashboard-preview">
+  <div class="container">
+    <div class="dashboard-content" data-aos="fade-up">
+      <div class="dashboard-text">
+        <div class="section-badge light">Tableau de bord temps réel</div>
+        <h2 class="section-title">Visualisez votre impact<br>en un coup d'œil</h2>
+        <p class="section-description">Suivez vos émissions en temps réel, identifiez les postes les plus émetteurs et recevez des recommandations personnalisées</p>
+        
+        <div class="dashboard-features">
+          <div class="dash-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            <span>Analyses prédictives IA</span>
+          </div>
+          <div class="dash-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>Rapports personnalisables</span>
+          </div>
+          <div class="dash-feature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            <span>Alertes personnalisées</span>
+          </div>
+        </div>
+        
+        <button class="btn-primary" (click)="goToRegister()">
+          Commencer maintenant
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="dashboard-image" data-aos="fade-left">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-title">EcoPulse Dashboard</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-chart">
+              <div class="chart-line"></div>
+              <div class="chart-bars">
+                <div class="chart-bar" style="height: 45%"></div>
+                <div class="chart-bar" style="height: 62%"></div>
+                <div class="chart-bar" style="height: 38%"></div>
+                <div class="chart-bar" style="height: 71%"></div>
+                <div class="chart-bar" style="height: 53%"></div>
+                <div class="chart-bar" style="height: 28%"></div>
+              </div>
+            </div>
+            <div class="mockup-stats">
+              <div class="mockup-stat">
+                <div class="stat-value">245.8</div>
+                <div class="stat-unit">tCO₂e</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="stat-value">-12%</div>
+                <div class="stat-unit">vs mois dernier</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sectors Grid -->
+<section id="sectors" class="sectors-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Secteurs couverts</div>
+      <h2 class="section-title">Une solution adaptée à<br>votre secteur d'activité</h2>
+      <p class="section-description">Des formulaires intelligents spécifiques à chaque secteur avec des facteurs d'émission certifiés</p>
+    </div>
+    
+    <div class="sectors-grid">
+      <div class="sector-card" *ngFor="let sector of sectors; let i = index" 
+           (click)="goToRegister()"
+           data-aos="fade-up" [attr.data-aos-delay]="i * 50">
+        <div class="sector-icon">{{ sector.icon }}</div>
+        <h3 class="sector-name">{{ sector.name }}</h3>
+        <p class="sector-description">{{ sector.description }}</p>
+        <div class="sector-hover">Commencer →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge light">Simple et rapide</div>
+      <h2 class="section-title">Comment ça marche ?</h2>
+      <p class="section-description">3 étapes simples pour obtenir votre bilan carbone certifié</p>
+    </div>
+    
+    <div class="steps-container">
+      <div class="step" *ngFor="let step of steps; let i = index" data-aos="fade-up" [attr.data-aos-delay]="i * 150">
+        <div class="step-number">{{ i + 1 }}</div>
+        <div class="step-connector" *ngIf="i < steps.length - 1"></div>
+        <div class="step-icon">{{ step.icon }}</div>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+        <div class="step-badge">{{ step.badge }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact Metrics -->
+<section class="impact-section">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="impact-text" data-aos="fade-up">
+        <div class="section-badge">Impact mesurable</div>
+        <h2 class="section-title">Des résultats concrets<br>pour votre entreprise</h2>
+        <p class="section-description">Rejoignez les entreprises qui réduisent leur empreinte carbone grâce à EcoPulse</p>
+        
+        <div class="impact-stats">
+          <div class="impact-stat">
+            <div class="impact-number">30%</div>
+            <div class="impact-label">d'économies CO₂ en moyenne</div>
+          </div>
+          <div class="impact-stat">
+            <div class="impact-number">€50k</div>
+            <div class="impact-label">d'économies réalisées</div>
+          </div>
+          <div class="impact-stat">
+            <div class="impact-number">12 mois</div>
+            <div class="impact-label">pour atteindre l'objectif</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="impact-chart" data-aos="fade-left">
+        <div class="chart-container">
+          <div class="chart-header">
+            <span>Évolution des émissions CO₂</span>
+            <span class="chart-trend">-30%</span>
+          </div>
+          <div class="comparison-bars">
+            <div class="comparison-item">
+              <div class="comparison-label">Avant EcoPulse</div>
+              <div class="comparison-bar before" style="width: 100%">
+                <span>800 tCO₂e</span>
+              </div>
+            </div>
+            <div class="comparison-item">
+              <div class="comparison-label">Après 1 an</div>
+              <div class="comparison-bar after" style="width: 70%">
+                <span>560 tCO₂e</span>
+              </div>
+            </div>
+          </div>
+          <div class="saving-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            240 tonnes de CO₂ économisées
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Témoignages</div>
+      <h2 class="section-title">Ils nous font confiance</h2>
+      <p class="section-description">Découvrez ce que nos clients pensent d'EcoPulse</p>
+    </div>
+    
+    <div class="testimonials-slider" data-aos="fade-up">
+      <div class="testimonial-card" *ngFor="let testimonial of testimonials; let i = index"
+           [class.active]="i === currentTestimonial">
+        <div class="testimonial-quote">"{{ testimonial.quote }}"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ testimonial.avatar }}</div>
+          <div class="author-info">
+            <div class="author-name">{{ testimonial.name }}</div>
+            <div class="author-role">{{ testimonial.role }}</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">
+          <span *ngFor="let star of [1,2,3,4,5]">★</span>
+        </div>
+      </div>
+      
+      <div class="slider-controls">
+        <button class="slider-btn" (click)="prevTestimonial()">←</button>
+        <div class="slider-dots">
+          <button class="dot" *ngFor="let t of testimonials; let i = index"
+                  [class.active]="i === currentTestimonial"
+                  (click)="setTestimonial(i)"></button>
+        </div>
+        <button class="slider-btn" (click)="nextTestimonial()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Tarifs transparents</div>
+      <h2 class="section-title">Des formules adaptées à<br>toutes les entreprises</h2>
+      <p class="section-description">Sans engagement, avec un support dédié</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="pricing-badge">Démarrage</div>
+        <div class="pricing-price">Gratuit</div>
+        <div class="pricing-period">Essai 30 jours</div>
+        <ul class="pricing-features">
+          <li>✓ Bilan carbone Scope 1 & 2</li>
+          <li>✓ 1 utilisateur</li>
+          <li>✓ Rapports PDF</li>
+          <li>✓ Support email</li>
+        </ul>
+        <button class="btn-outline w-full" (click)="goToRegister()">Commencer</button>
+      </div>
+      
+      <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+        <div class="popular-badge">⭐ Le plus populaire</div>
+        <div class="pricing-price">€149<span>/mois</span></div>
+        <div class="pricing-period">Facturation annuelle</div>
+        <ul class="pricing-features">
+          <li>✓ Bilan complet Scope 1,2 & 3</li>
+          <li>✓ Utilisateurs illimités</li>
+          <li>✓ API temps réel</li>
+          <li>✓ Support prioritaire 24/7</li>
+          <li>✓ Analyses IA avancées</li>
+          <li>✓ Intégrations personnalisées</li>
+        </ul>
+        <button class="btn-primary w-full" (click)="goToRegister()">Commencer l'essai</button>
+      </div>
+      
+      <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="pricing-badge">Expert</div>
+        <div class="pricing-price">Sur mesure</div>
+        <div class="pricing-period">Pour grandes entreprises</div>
+        <ul class="pricing-features">
+          <li>✓ Toutes les fonctionnalités Pro</li>
+          <li>✓ Accompagnement dédié</li>
+          <li>✓ Formation équipes</li>
+          <li>✓ SLAs personnalisés</li>
+          <li>✓ Audit carbone complet</li>
+        </ul>
+        <button class="btn-outline w-full" (click)="contactSales()">Nous contacter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content" data-aos="fade-up">
+      <h2 class="cta-title">Prêt à réduire votre<br>empreinte carbone ?</h2>
+      <p class="cta-description">Rejoignez plus de 1 200 entreprises qui utilisent déjà EcoPulse</p>
+      <button class="btn-primary btn-large" (click)="goToRegister()">
+        Commencer gratuitement
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <p class="cta-note">Aucune carte de crédit requise · Annulation à tout moment</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Eco<span>Pulse</span></div>
+        <p class="footer-description">La plateforme de référence pour le calcul et la réduction de l'empreinte carbone des entreprises françaises.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">LinkedIn</a>
+          <a href="#" class="social-link">Twitter</a>
+          <a href="#" class="social-link">GitHub</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <div class="links-column">
+          <h4>Produit</h4>
+          <a (click)="goToLogin()">Calculateur</a>
+          <a (click)="goToLogin()">Tableau de bord</a>
+          <a href="#">API</a>
+          <a href="#">Tarifs</a>
+        </div>
+        <div class="links-column">
+          <h4>Ressources</h4>
+          <a href="#">Blog</a>
+          <a href="#">Documentation</a>
+          <a href="#">Guides</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div class="links-column">
+          <h4>Entreprise</h4>
+          <a href="#">À propos</a>
+          <a href="#">Carrières</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+        </div>
+      </div>
+      
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>contact@ecopulse.fr</p>
+        <p>+33 (0)1 23 45 67 89</p>
+        <div class="cert-badge">🏆 Certifié B Corp</div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 EcoPulse. Tous droits réservés.</p>
+      <div class="footer-lang">
+        <span>🌍 Français</span>
+        <span>English</span>
+      </div>
+    </div>
+  </div>
+</footer>

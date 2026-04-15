@@ -1,0 +1,39 @@
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  background: #f8fafc;
+}
+
+/* MAIN */
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPBAR */
+.topbar {
+  background: white;
+  padding: 16px 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h2 {
+  font-weight: 800;
+  color: #06281b;
+}
+
+.logout {
+  background: #1f7a57;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
